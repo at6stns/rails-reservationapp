@@ -1,0 +1,45 @@
+<main class = "confirm">
+  <div class = "confirm_container">
+
+    <h2 class="confirm_title">予約内容の確認</h2>
+
+    <table class="confirm_table">
+      <tbody>
+        <tr>
+          <th>チェックイン</th>
+          <td><%= @reservation.start_date.strftime("%Y/%m/%d") %></td>
+        </tr>
+        <tr>
+          <th>チェックアウト</th>
+          <td><%= @reservation.end_date.strftime("%Y/%m/%d") %></td>
+        </tr>
+        <tr>
+          <th>日数</th>
+          <td><%= "#{@days}日" %></td>
+        </tr>
+        <tr>
+          <th>人数</th>
+          <td><%= "#{@reservation.number_of_guests}人" %></td>
+        </tr>
+        <tr>
+          <th>お支払い金額</th>
+          <td class = "confirm_price"> ¥<%= number_with_delimiter(@total_price) %></td>
+        </tr>
+      </tbody>
+  </table>
+
+    <p class="confirm_text">上記内容で正しければ「確定」ボタンを押してください。</p>
+
+    <%= form_with url: complete_room_reservations_path(@room),scope: :reservation,local: true,data: { turbo: false } do |f| %>
+
+      <%= f.hidden_field :start_date, value: @reservation.start_date %>
+      <%= f.hidden_field :end_date, value: @reservation.end_date %>
+      <%= f.hidden_field :number_of_guests, value: @reservation.number_of_guests %>
+
+      <div><%= f.submit "予約を確定", class: "confirm_btn" %></div>
+    <% end %>
+
+    <div class = "cancel_area"><%= link_to "キャンセル", room_path(@room), class: "btn btn-outline-secondary confirm_cancel"%></div>
+
+  </div>
+</main>

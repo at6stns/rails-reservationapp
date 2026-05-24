@@ -1,0 +1,45 @@
+<main>
+  <div>
+    <h2>予約済み一覧</h2>
+
+    <table>
+      <tbody>
+        <tr>
+          <th>画像</th>
+          <th>施設名</th>
+          <th>紹介文</th>
+          <th>合計料金</th>
+          <th>チェックイン</th>
+          <th>チェックアウト</th>
+          <th>予約確定日時</th>
+        </tr>
+
+        <% @reservations.each do |reservation| %>
+        <tr>
+          <td>
+            <% if reservation.room.image.attached? %>
+              <%= image_tag reservation.room.image %>
+            <% else %>
+              <%= image_tag "defaultroom.png" %>
+            <% end %>
+          </td>
+          <td><%= link_to reservation.room.name, room_path(reservation.room) %></td>
+          <td><%= reservation.room.description %></td>
+          <td>¥<%= number_with_delimiter(reservation.total_price) %></td>
+          <td><%= reservation.start_date&.strftime("%Y/%m/%d") %></td>
+          <td><%= reservation.end_date&.strftime("%Y/%m/%d") %></td>
+          <td><%= reservation.created_at&.strftime("%Y/%m/%d %H:%M") %></td>
+          <td>
+            <%= link_to "再予約", edit_room_reservation_path(reservation.room, reservation) %>
+
+            <%= link_to "予約を削除", room_reservation_path(reservation.room,reservation), data: {turbo_method: :delete, turbo_confirm: "#{reservation.room.name}\n#{reservation.start_date}～#{reservation.end_date}\n#{reservation.number_of_guests}人\n¥#{number_with_delimiter(reservation.total_price)}\nこの予約を削除しますか？"} %>
+          </td>
+        </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+  </div>
+</main>
+
+  

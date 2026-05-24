@@ -1,4 +1,26 @@
 Rails.application.routes.draw do
+  root "homes#top"
+  get "homes/top"
+  get "accounts/show"
+  get "profiles/edit"
+  get "profiles/update"
+  devise_for :users, controllers: {
+    registrations: "users/registrations"
+  }
+  get "reservations/index"
+  get "rooms", to: "rooms#index"
+  get "search", to: "rooms#search"
+
+  resources :rooms do
+    resources :reservations do
+      post "confirm", on: :collection
+      post "complete", on: :collection
+    end
+  end
+
+  resource :profile, only: [ :show, :edit, :update ]
+  resource :account, only: [ :show ]
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -11,4 +33,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  get "mypage", to: "reservations#mypage"
 end

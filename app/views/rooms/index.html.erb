@@ -1,0 +1,47 @@
+<main class = "index">
+  <div>
+    <h2 class = "index_title">登録済み一覧</h2>
+
+    <div class = "table-responsive">
+      <table class = "table">
+        <tbody>
+          <tr class = "table_label_border">
+            <th class = "table_label">画像</th>
+            <th class = "table_label">施設名</th>
+            <th class = "table_label">紹介文</th>
+            <th class = "table_label">料金</th>
+            <th class = "table_label">作成日</th>
+          </tr>
+
+          <% @rooms.each do |room| %>
+          <tr class = "align-middle">
+            <td class = "image_size">
+              <% if room.image.attached? %>
+                <%= image_tag room.image, class: "room_table_image" %>
+              <% else %>
+                <%= image_tag "defaultroom.png", class: "room_table_image" %>
+              <% end %>
+            </td>
+            
+            <td class = "index_room_name"><%= link_to room.name, room_path(room), class: "room_name_link" %></td>
+            <td class = "index_room_description text-muted"><%= room.description %></td>
+            <td><%= "¥#{number_with_delimiter(room.price)}～" %></td>
+            <td><%= room.created_at.strftime("%Y/%m/%d")%></td>
+            <td>
+              <div class = "action-menu">
+                <button class = "action-button"><%= image_tag "three-dot-menu.svg" %></button>
+                <div class = "action-dropdown">
+                  <%= link_to "編集", edit_room_path(room) %>
+                  <%= link_to "削除", room_path(room), data: {turbo_method: :delete, turbo_confirm: "#{room.name}を削除してもよろしいですか？\nこの操作は取り消せません"} %>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+  

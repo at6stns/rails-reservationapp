@@ -1,0 +1,33 @@
+<main class = "setting">
+  <h2 class = "profile_title">設定</h2>
+
+  <div class = "setting_index">
+    <div class = "profile_area">
+      <div class = "profile profile_menu">アカウント</div>
+      <div class = "profile_menu"><%= link_to "プロフィール", profile_path, class: "profile_link" %></div>
+    </div>
+
+    <div class = "table_area">
+      <div class = "menu_area">
+        <h3 class = "menu_title">アカウント</h3>
+        <%= link_to edit_user_registration_path, class: "edit_button" do %>
+          <i class="bi bi-pencil"></i> 編集
+        <% end %>
+      </div>
+
+      <table class = "table setting_table table-borderless">
+        <tbody>
+          <tr>
+            <th class = "setting_label">メールアドレス</th>
+            <td><%= @user.email %></td>
+          </tr>
+          
+          <tr>
+            <th class = "setting_label">パスワード</th>
+            <td>*********</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

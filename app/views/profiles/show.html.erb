@@ -1,0 +1,40 @@
+<main class = "setting">
+  <h2 class = "profile_title">設定</h2>
+
+  <div class = "setting_index">
+    <div class = "profile_area">
+      <div class = "profile_menu"><%= link_to "アカウント", account_path, class: "account_link" %></div>
+      <div class = "profile profile_menu">プロフィール</div>
+    </div>
+
+    <div class = "table_area">
+      <div class = "menu_area">
+        <h3 class = "menu_title">プロフィール</h3>
+        <%= link_to edit_profile_path, class: "edit_button" do %>
+          <i class="bi bi-pencil"></i> 編集
+        <% end %>
+      </div>
+
+      <table class = "table setting_table table-borderless">
+        <tbody>
+          <tr>
+            <th class = "setting_label">アイコン画像</th>
+            <td>
+              <%= image_tag(@user.image.presence || "defaulticon.png", class: "setting_profile_icon") %>
+            </td>
+          </tr>
+          
+          <tr>
+            <th class = "setting_label">名前</th>
+            <td><%= @user.name %></td>
+          </tr>
+
+          <tr>
+            <th class = "setting_label">自己紹介</th>
+            <td><%= @user.bio %></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

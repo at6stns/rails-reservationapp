@@ -1,0 +1,52 @@
+<main class = "index">
+  <div>
+    <h2 class = "index_title">予約済み一覧</h2>
+
+    <div class = "table-responsive">
+      <table class = "table">
+        <tbody>
+          <tr class = "table_label_border">
+            <th class = "table_label">画像</th>
+            <th class = "table_label">施設名</th>
+            <th class = "table_label">紹介文</th>
+            <th class = "table_label">合計料金</th>
+            <th class = "table_label">チェックイン</th>
+            <th class = "table_label">チェックアウト</th>
+            <th class = "table_label">予約確定日時</th>
+          </tr>
+
+          <% @reservations.each do |r| %>
+          <tr class = "align-middle">
+            <td class = "image_size">
+              <% if r.room.image.attached? %>
+                <%= image_tag r.room.image, class: "room_table_image" %>
+              <% else %>
+                <%= image_tag "defaultroom.png", class: "room_table_image" %>
+              <% end %>
+            </td>
+
+            <td class = "index_room_name"><%= link_to r.room.name, room_path(r.room), class: "room_name_link" %></td>
+            <td class = "index_reservation_description text-muted"><%= r.room.description %></td>
+            <td>¥<%= number_with_delimiter(r.total_price) %></td>
+            <td><%= r.start_date&.strftime("%Y/%m/%d") %></td>
+            <td><%= r.end_date&.strftime("%Y/%m/%d") %></td>
+            <td><%= r.created_at.in_time_zone("Tokyo")&.strftime("%Y/%m/%d %H:%M") %></td>
+
+            <td>
+              <div class = "action-menu">
+                <button class = "action-button"><%= image_tag "three-dot-menu.svg" %></button>
+                <div class = "action-dropdown">
+                  <%= link_to "再予約", edit_room_reservation_path(r.room, r) %>
+                  <%= link_to "予約を削除", room_reservation_path(r.room,r), data: {turbo_method: :delete, turbo_confirm: "#{r.room.name}\n#{r.start_date.strftime("%Y/%m/%d")}～#{r.end_date.strftime("%Y/%m/%d")}\n#{r.number_of_guests}人\n¥#{number_with_delimiter(r.total_price)}\nこの予約を削除しますか？"} %>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+  

@@ -1,0 +1,27 @@
+<main class = "login">
+  <div class = "login_space">
+    <h2 class = "login_title">ログイン</h2>
+
+    <div class = "login_area">
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+        <div class="field">
+          <p class = "login_label"><%= f.label :email, "メールアドレス" %></p>
+          <p><%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder:"メールアドレスを入力", class: "login_field" %></p>
+        </div>
+
+        <div class="field">
+          <p class = "login_label"><%= f.label :password, "パスワード" %></p>
+          <p><%= f.password_field :password, autocomplete: "current-password", placeholder:"パスワードを入力", class: "login_field" %></p>
+        </div>
+
+        <div class="d-grid mt-4">
+          <%= f.submit "ログイン", class: "btn btn-primary btn-lg" %>
+        </div>
+      <% end %>
+
+      <div class = "d-grid gap-2 mt-4">
+        <%= link_to "新しいアカウントを作成", new_registration_path(resource_name), class: "btn btn-outline-dark" %>
+      </div>
+    </div>
+  </div>
+</main>

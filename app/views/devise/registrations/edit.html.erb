@@ -1,0 +1,67 @@
+<main class = "setting">
+  <h2 class = "profile_title">設定</h2>
+
+  <div class = "setting_index">
+    <div class = "profile_area">
+      <div class = "profile profile_menu">アカウント</div>
+      <div class = "profile_menu"><%= link_to "プロフィール", profile_path, class: "profile_link" %></div>
+    </div>
+
+    <div class = "table_area">
+      <div class = "menu_area">
+        <h3 class = "menu_title">アカウント</h3>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+          <%= render "devise/shared/error_messages", resource: resource %>
+
+          <table class = "table setting_table table-borderless">
+            <tbody>
+              <tr>
+                <th class = "edit_label">
+                  <%= f.label :email, "メールアドレス" %>
+                </th>
+                <td>
+                  <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder:"メールアドレスを入力してください", class: "change_field" %>
+                </td>
+              </tr>
+
+              <tr>
+                <th class = "edit_label">
+                  <%= f.label :password, "変更後パスワード" %>
+                  <br><p class = "password_change">※変更する場合のみ</p>
+                </th>
+                <td>
+                  <%= f.password_field :password, autocomplete: "new-password", placeholder:"変更後パスワードを入力", class: "change_field" %>
+                </td>
+              </tr>
+
+              <tr>
+                <th class = "edit_label">
+                  <%= f.label :password_confirmation, "確認用パスワード" %>
+                  <br><p class = "password_change">※変更する場合のみ</p>
+                </th>
+                <td>
+                  <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder:"変更後パスワードを入力", class: "change_field"%>
+                </td>
+              </tr>
+
+              <tr>
+                <th class = "edit_label">
+                  <%= f.label :current_password, "現在のパスワード" %>
+                </th>
+                <td>
+                  <%= f.password_field :current_password, autocomplete: "current-password", placeholder:"現在のパスワードを入力", class: "change_field" %>
+                </td>
+              </tr>
+            </tbody>
+        </table>
+
+        <div class = "submit_area">
+          <%= link_to "キャンセル", :back , class: "btn btn-outline-secondary button_size" %>
+          <div class="actions"><%= f.submit "保存", class: "btn btn-primary button_size" %></div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,9 @@
+ja:
+  devise:
+    sessions:
+      signed_in: "ログインしました"
+      signed_out: "ログアウトしました"
+
+    registrations:
+      updated: "アカウント情報を更新しました"
+      signed_up: "新規登録が完了しました"

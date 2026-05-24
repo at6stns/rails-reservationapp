@@ -1,0 +1,45 @@
+<div class = "top_img">
+  <h1 class = "top_title">Potepan Shareで<br>まだ体験したことのない<br>旅をしよう</h1>
+
+  <div class = "top_search">
+    <%= form_with url: search_path, method: :get, local: true do %>
+      <div class = "search_field">
+        <%= text_field_tag :area, nil, placeholder: "エリア名を入力", class: "search_input" %>
+      </div>
+      <div class = "search_button">
+        <%= submit_tag "検索", class: "search_button btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<h2 class = "area_title">おすすめのエリア</h2>
+<div class = "place_card">
+  <%= link_to search_path(prefecture: "東京") do %>
+    <div class = "place place_tokyo">
+      <p class = "place_text">東京</p>
+      <p class = "place_en"><i class="bi bi-geo-alt"></i>Tokyo</p>
+    </div>
+  <% end %>
+
+  <%= link_to search_path(prefecture: "大阪") do %>
+    <div class = "place place_osaka">
+      <p class = "place_text">大阪</p>
+      <p class = "place_en"><i class="bi bi-geo-alt"></i>Osaka</p>
+    </div>
+  <% end %>
+
+  <%= link_to search_path(prefecture: "京都") do %>
+    <div class = "place place_kyoto">
+      <p class = "place_text">京都</p>
+      <p class = "place_en"><i class="bi bi-geo-alt"></i>Kyoto</p>
+    </div>
+  <% end %>
+
+  <%= link_to search_path(prefecture: "札幌") do %>
+  <div class = "place place_sapporo">
+    <p class = "place_text">札幌</p>
+    <p class = "place_en"><i class="bi bi-geo-alt"></i>Sapporo</p>
+  </div>
+  <% end %>
+</div>

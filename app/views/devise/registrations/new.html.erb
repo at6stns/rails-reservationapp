@@ -1,0 +1,39 @@
+<main class = "signup">
+  <div class = "signup_space">
+    <h2 class = "signup_title">新規登録</h2>
+
+    <div class = "signup_area">
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="field">
+          <p class = "signup_label"><%= f.label :name, "ユーザー名" %><span class = "required">*</span></p>
+          <p><%= f.text_field :name, autofocus: true, autocomplete: "name" , placeholder:"ユーザー名を入力", class: "signup_field" %></p>
+        </div>
+
+        <div class="field">
+          <p class = "signup_label"><%= f.label :email, "メールアドレス" %><span class = "required" >*</span></p>
+          <p><%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder:"メールアドレスを入力", class: "signup_field" %></p>
+        </div>
+
+        <div class="field">
+          <p class = "signup_label"><%= f.label :password, "パスワード" %><span class = "required">*</span></p>
+          <p><%= f.password_field :password, autocomplete: "new-password" , placeholder:"パスワードを入力", class: "signup_field" %></p>
+        </div>
+
+        <div class="field">
+          <p class = "signup_label"><%= f.label :password_confirmation, "確認用パスワード" %><span class = "required">*</span></p>
+          <p><%= f.password_field :password_confirmation, autocomplete: "new-password" , placeholder:"確認用パスワードを入力", class: "signup_field" %></p>
+        </div>
+
+        <div class="d-grid mt-4">
+          <%= f.submit "新しいアカウントを作成", class: "btn btn-primary btn-lg" %>
+        </div>
+      <% end %>
+
+      <div class = "d-grid mt-3">
+        <%= link_to "アカウントをお持ちの方はログイン",new_session_path(resource_name), class: "btn btn-outline-dark" %>
+      </div>
+    </div>
+  </div>
+</main>

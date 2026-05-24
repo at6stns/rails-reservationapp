@@ -1,0 +1,40 @@
+<main class = "room">
+  <h2 class = "room_title">新規登録</h2>
+
+  <%= form_with model: @room do |f| %>
+
+    <div class = "room_form">
+      <p class = "room_label">施設名<span class = "required">*</span></p>
+      <%= f.text_field :name, placeholder:"ルーム名を入力", class: "room_field" %>
+    </div>
+
+    <div class = "room_form">
+      <p class = "room_label">施設詳細<span class = "required">*</span></p>
+      <%= f.text_area :description, placeholder:"施設詳細を入力", class: "room_area" %>
+    </div>
+
+    <div class = "room_form">
+      <p class = "room_label">料金<span class = "required">*</span></p>
+      <%= f.text_field :price, placeholder:"一日あたりの料金を入力", class: "room_field" %>
+    </div>
+
+    <div class = "room_form">
+      <p class = "room_label">住所<span class = "required">*</span></p>
+      <%= f.text_field :address, placeholder:"住所を入力", class: "room_field" %>
+    </div>
+
+    <div class = "room_form">
+      <p class = "room_label">施設画像</p>
+      <%= f.file_field :image %>
+    </div>
+
+    <div class = "d-grid mt-4">
+      <%= f.submit "保存", class: "btn btn-primary btn-lg" %>
+    </div>
+
+    <div class = "d-grid mt-3">
+      <%= link_to "キャンセル", rooms_path, class: "btn btn-outline-dark" %>
+    </div>
+
+  <% end %>
+</main>

@@ -14,10 +14,72 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <%= javascript_importmap_tags %>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   </head>
 
   <body>
-    <%= yield %>
+    <div>
+      <header class = "header">
+        <div>
+          <h1>
+            <%= link_to root_path do %>
+              <%= image_tag "logo.png", class: "header_title" %>
+            <% end %>
+          </h1>
+        </div>
+        <div class = "user">
+          <div class = "userarea">
+            <% if user_signed_in? %>
+              <% if current_user.image.attached? %>
+                <%= image_tag current_user.image, class: "profile_image" %>
+              <% else %>
+                <%= image_tag "defaulticon.png" %>
+              <% end %>
+              <button id = "menu-button" class = "menu_button">
+                <span class = "username"><%= current_user.name %>▼</span>
+              </button>
+          </div>
+            <div id = "dropdown-menu" class = "dropdown-menu">
+              <%= link_to "施設の新規登録", new_room_path, class: "dropdown-item" %>
+              <%= link_to "予約済み一覧", mypage_path, class: "dropdown-item" %>
+              <%= link_to "登録済み一覧", rooms_path, class: "dropdown-item" %>
+              <%= link_to "アカウント設定", account_path, class: "dropdown-item" %>
+              <%= link_to "ログアウト", destroy_user_session_path, class: "dropdown-item", data: { turbo_method: :delete } %>
+            </div>
+        </div>
+          <% else %>
+            <%= link_to "ログイン", new_user_session_path, class: "btn btn-outline-light me-2" %>
+            <%= link_to "新規登録", new_user_registration_path, class: "btn btn-info" %>
+          <% end %>
+      </header>
+
+      <%= yield %>
+
+      <% unless devise_controller? %>
+      <footer class = "footer">
+          <h2>
+            <%= link_to root_path do %>
+              <%= image_tag "logo.png", class: "footer_title" %>
+            <% end %>
+          </h2>
+        <p class = "copyright">
+          Copyright © Potepan Share 2026 All rights reserved
+        </p>
+      </footer>
+      <% end %>
+
+      <%# フラッシュメッセージ %>
+      <div class = "flash">
+        <% if notice %>
+          <p class = "notice"><%= notice %></p>
+        <% end %>
+
+        <% if alert %>
+          <p class = "alert"><%= alert %></p>
+        <% end %>
+      </div>
+    </div>
   </body>
 </html>

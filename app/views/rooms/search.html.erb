@@ -1,0 +1,9 @@
+<%= render "shared/search" %>
+
+<h2 class = "count_title"><span class = "count"><%= @rooms.count %></span>件が見つかりました。</h2>
+
+<div class = "card_container">
+  <% @rooms.each do |room| %>
+    <%= render "shared/roomcard", room: room %>
+  <% end %>
+</div>
